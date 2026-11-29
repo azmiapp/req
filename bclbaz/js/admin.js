@@ -37,6 +37,7 @@ function bind(){
  $("#addBclBtn").onclick=()=>showBclForm();
  $("#addAssignmentBtn").onclick=showAssignmentForm;
  $("#addUserBtn").onclick=showUserForm;
+ $("#distanceZmart").onchange=()=>renderDistance();$("#distanceBcl").onchange=()=>renderDistanceMap();
  $("#bclSearch").oninput=renderBcl;$("#bclStatus").onchange=renderBcl;
  $("#assignmentStatus").onchange=renderAssignments;
  $("#dashboardMonth").onchange=renderStats;
@@ -51,7 +52,7 @@ function bind(){
 function showView(v){qsa(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===v));qsa(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v))}
 async function loadAll(){[bcls,users,assignments,deliveries]=await Promise.all([getBcls(),getUsers(),getAssignments(),getDeliveries()]);}
 
-function renderAll(){renderStats();renderBcl();renderAssignments();updateDeliveryQuickState();renderDeliveries();renderUsers()}
+function renderAll(){renderStats();renderBcl();renderAssignments();updateDeliveryQuickState();renderDeliveries();renderUsers();renderDistanceOptions()}
 function renderStats(){
  const m=$("#dashboardMonth")?.value||"";
  let total=0,assigned=0,done=0,pending=0;
@@ -85,7 +86,7 @@ function renderStats(){
 function renderBcl(){
  const s=($("#bclSearch").value||"").toLowerCase(),st=$("#bclStatus").value;
  const rows=bcls.filter(x=>(!st||x.status===st)&&[x.id,x.name,x.district,x.village].join(" ").toLowerCase().includes(s));
- $("#bclTable").innerHTML=`<table><thead><tr><th>ID</th><th>Penerima</th><th>Wilayah</th><th>Lokasi</th><th>Status</th><th>Lokasi</th><th>QR</th><th>Aksi</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.id)}</td><td><b>${esc(x.name)}</b><small>${esc(x.address||"")}</small></td><td>${esc(x.district||"-")}<br>${esc(x.village||"-")}</td><td><span class="badge">${esc(x.status||"BELUM_DITUGASKAN")}</span></td><td>${x.mapsUrl?`<a class="btn small" target="_blank" rel="noopener noreferrer" href="${esc(x.mapsUrl)}">🗺️ Maps</a>`:`<span class="muted">Belum ada</span>`}</td><td><button class="btn small" data-qr-bcl="${esc(x.id)}">▣ QR</button></td><td><button class="btn small" data-edit-bcl="${esc(x.id)}">Edit</button></td></tr>`).join("")||`<tr><td colspan="7">Belum ada BCL.</td></tr>`}</tbody></table>`;
+ $("#bclTable").innerHTML=`<table><thead><tr><th>ID</th><th>Penerima</th><th>Wilayah</th><th>Wilayah</th><th>Status</th><th>Lokasi</th><th>QR</th><th>Aksi</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.id)}</td><td><b>${esc(x.name)}</b><small>${esc(x.address||"")}</small></td><td>${esc(x.district||"-")}<br>${esc(x.village||"-")}</td><td><span class="badge">${esc(x.status||"BELUM_DITUGASKAN")}</span></td><td>${x.mapsUrl?`<a class="btn small" target="_blank" rel="noopener noreferrer" href="${esc(x.mapsUrl)}">🗺️ Maps</a>`:`<span class="muted">Belum ada</span>`}</td><td><button class="btn small" data-qr-bcl="${esc(x.id)}">▣ QR</button></td><td><button class="btn small" data-edit-bcl="${esc(x.id)}">Edit</button></td></tr>`).join("")||`<tr><td colspan="7">Belum ada BCL.</td></tr>`}</tbody></table>`;
  qsa("[data-edit-bcl]").forEach(b=>b.onclick=()=>showBclForm(b.dataset.editBcl));
  qsa("[data-qr-bcl]").forEach(b=>b.onclick=()=>showQr(b.dataset.qrBcl));
 }
@@ -142,6 +143,65 @@ function renderUsers(){
  $("#userTable").innerHTML=`<table><thead><tr><th>Nama</th><th>Email</th><th>Wilayah</th><th>Lokasi</th><th>Status</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.email)}</td><td>${esc(x.area||"-")}</td><td>${x.mapsUrl?`<a class="btn small" target="_blank" rel="noopener noreferrer" href="${esc(x.mapsUrl)}">🗺️ Maps</a>`:'-'} </td><td><span class="badge ${x.active===false?"danger":""}">${x.active===false?"Nonaktif":"Aktif"}</span></td></tr>`).join("")||`<tr><td colspan="5">Belum ada ZMart.</td></tr>`}</tbody></table>`;
 }
 
+
+// Koordinat dibaca dari field latitude/longitude atau URL Google Maps.
+function locationCoords(item){
+ if(!item)return null;
+ const directLat=Number(item.latitude??item.lat),directLng=Number(item.longitude??item.lng??item.lon);
+ if(Number.isFinite(directLat)&&Number.isFinite(directLng)&&Math.abs(directLat)<=90&&Math.abs(directLng)<=180&&(item.latitude!=null||item.lat!=null)&&(item.longitude!=null||item.lng!=null||item.lon!=null))return {lat:directLat,lng:directLng};
+ const url=String(item.mapsUrl||item.locationUrl||item.mapUrl||"");
+ const patterns=[/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/,/[?&](?:q|query|ll)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/];
+ for(const re of patterns){const m=url.match(re);if(m){const lat=Number(m[1]),lng=Number(m[2]);if(Math.abs(lat)<=90&&Math.abs(lng)<=180)return {lat,lng}}}
+ return null;
+}
+function kmBetween(a,b){
+ const rad=v=>v*Math.PI/180,R=6371,dLat=rad(b.lat-a.lat),dLng=rad(b.lng-a.lng);
+ const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+ return 2*R*Math.asin(Math.sqrt(h));
+}
+let distanceMap=null,distanceMarkers=[],distanceRoute=null;
+function renderDistanceOptions(){
+ const z=$("#distanceZmart"),b=$("#distanceBcl");if(!z||!b)return;
+ const oldZ=z.value,oldB=b.value;
+ z.innerHTML='<option value="">Pilih ZMart</option>'+users.filter(x=>x.role==="zmart"&&x.active!==false).map(x=>`<option value="${esc(x.uid)}">${esc(x.name||x.email)}</option>`).join("");
+ b.innerHTML='<option value="">Pilih BCL</option>'+bcls.map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.id)} — ${esc(x.district||"")}</option>`).join("");
+ if(users.some(x=>x.uid===oldZ))z.value=oldZ;
+ if(bcls.some(x=>x.id===oldB))b.value=oldB;
+ renderDistance();
+}
+function renderDistance(){
+ const z=users.find(x=>x.uid===$("#distanceZmart")?.value);
+ const rows=bcls.map(x=>({bcl:x,coords:locationCoords(x),zcoords:locationCoords(z)}))
+  .map(r=>({...r,km:r.coords&&r.zcoords?kmBetween(r.zcoords,r.coords):null}))
+  .sort((a,b)=>(a.km??Infinity)-(b.km??Infinity));
+ const valid=rows.filter(x=>x.km!==null);
+ $("#distanceSummary").innerHTML=z?`<div><span>Total BCL</span><b>${rows.length}</b></div><div><span>Lokasi terhitung</span><b>${valid.length}</b></div><div><span>Rata-rata jarak</span><b>${valid.length?(valid.reduce((s,x)=>s+x.km,0)/valid.length).toFixed(2)+" km":"—"}</b></div>`:"<p class='muted'>Pilih ZMart untuk menghitung jarak ke seluruh BCL.</p>";
+ $("#distanceTable").innerHTML=`<table><thead><tr><th>No.</th><th>Nama BCL</th><th>Wilayah</th><th>Jarak estimasi</th><th>Koordinat</th><th>Aksi</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.bcl.name||r.bcl.id)}</b><small>${esc(r.bcl.id)}</small></td><td>${esc(r.bcl.district||"-")} / ${esc(r.bcl.village||"-")}</td><td><b>${r.km===null?"Lokasi belum lengkap":r.km.toFixed(2)+" km"}</b></td><td>${r.coords?`${r.coords.lat.toFixed(5)}, ${r.coords.lng.toFixed(5)}`:"—"}</td><td><button class="btn small" data-distance-bcl="${esc(r.bcl.id)}" ${!z||!r.coords||!locationCoords(z)?"disabled":""}>Lihat Peta</button></td></tr>`).join("")||'<tr><td colspan="6">Belum ada data BCL.</td></tr>'}</tbody></table>`;
+ qsa("[data-distance-bcl]").forEach(btn=>btn.onclick=()=>{$("#distanceBcl").value=btn.dataset.distanceBcl;renderDistanceMap()});
+ if(!$("#distanceBcl").value&&valid.length)$("#distanceBcl").value=valid[0].bcl.id;
+ renderDistanceMap();
+}
+function renderDistanceMap(){
+ const z=users.find(x=>x.uid===$("#distanceZmart")?.value),b=bcls.find(x=>x.id===$("#distanceBcl")?.value);
+ const zc=locationCoords(z),bc=locationCoords(b),info=$("#distanceMapInfo");
+ if(typeof L==="undefined"){info.textContent="Pustaka peta tidak berhasil dimuat. Periksa koneksi internet.";return}
+ if(!distanceMap){distanceMap=L.map("distanceMap").setView([-7.4,110.9],9);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(distanceMap)}
+ distanceMarkers.forEach(m=>distanceMap.removeLayer(m));distanceMarkers=[];
+ if(distanceRoute){distanceMap.removeLayer(distanceRoute);distanceRoute=null}
+ if(!z||!b){info.textContent="Pilih ZMart dan BCL untuk menampilkan kedua titik.";setTimeout(()=>distanceMap.invalidateSize(),100);return}
+ if(!zc||!bc){info.textContent=`Koordinat belum tersedia untuk ${!zc?(z.name||"ZMart"):""} ${!bc?(b.name||"BCL"):""}. Isi tautan Google Maps yang memuat koordinat (format pin) pada data masing-masing.`;setTimeout(()=>distanceMap.invalidateSize(),100);return}
+ const zm=L.marker([zc.lat,zc.lng]).addTo(distanceMap).bindPopup(`<b>${esc(z.name||"ZMart")}</b><br>Titik ZMart`).openPopup();
+ const bm=L.marker([bc.lat,bc.lng]).addTo(distanceMap).bindPopup(`<b>${esc(b.name||"BCL")}</b><br>Titik BCL`);
+ distanceMarkers.push(zm,bm);distanceMap.fitBounds([[zc.lat,zc.lng],[bc.lat,bc.lng]],{padding:[35,35],maxZoom:15});
+ const km=kmBetween(zc,bc);info.innerHTML=`<b>${esc(z.name||"ZMart")}</b> → <b>${esc(b.name||"BCL")}</b>: ${km.toFixed(2)} km (garis lurus). <span id="roadDistanceStatus">Menghitung rute jalan…</span>`;
+ // OSRM public demo service: route distance is an estimate and requires internet access.
+ fetch(`https://router.project-osrm.org/route/v1/driving/${zc.lng},${zc.lat};${bc.lng},${bc.lat}?overview=full&geometries=geojson`)
+  .then(r=>{if(!r.ok)throw new Error("Rute tidak tersedia");return r.json()})
+  .then(data=>{if(!data.routes?.[0])throw new Error("Rute tidak ditemukan");const route=data.routes[0];distanceRoute=L.geoJSON(route.geometry,{style:{color:"#087f5b",weight:5,opacity:.8}}).addTo(distanceMap);distanceMap.fitBounds(distanceRoute.getBounds(),{padding:[35,35]});const el=$("#roadDistanceStatus");if(el)el.textContent=`Jarak jalan ± ${(route.distance/1000).toFixed(2)} km • waktu berkendara ± ${Math.round(route.duration/60)} menit.`})
+  .catch(()=>{const el=$("#roadDistanceStatus");if(el)el.textContent="Rute jalan tidak tersedia; jarak garis lurus tetap ditampilkan."});
+ setTimeout(()=>distanceMap.invalidateSize(),150);
+}
+
 function openModal(html){
  $("#modalBody").innerHTML=`<div class="modal-card"><button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup">×</button>${html}</div>`;
  $("#modal").showModal();const close=$("#modalCloseBtn");if(close)close.onclick=()=>$("#modal").close();
@@ -186,5 +246,5 @@ function printSpj(rows,assignmentsById,m,noteData,actor){
 
 function showUserForm(){
  openModal(`<h2>Tambah ZMart</h2><p class="muted">Akun Firebase Authentication dibuat otomatis. Data profil dan role disimpan di Google Sheet.</p><form id="userForm"><label>Nama ZMart<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Password awal<input name="password" type="password" minlength="6" required></label><label>Wilayah<input name="area"></label><label>📍 Link Google Maps lokasi ZMart<input name="mapsUrl" type="url" placeholder="https://maps.google.com/..."><small class="muted">Tempel link lokasi gudang/toko ZMart untuk estimasi jarak.</small></label><button id="saveUserBtn" class="btn primary full">Buat akun</button></form>`);
- $("#userForm").onsubmit=async e=>{e.preventDefault();const btn=$("#saveUserBtn");btn.disabled=true;btn.textContent="Membuat akun...";setLoading(true,"Membuat akun ZMart...");const f=new FormData(e.target);let secondary;try{secondary=initializeApp(firebaseConfig,"Secondary-"+Date.now());const sa=getSecondaryAuth(secondary);const cred=await createUserWithEmailAndPassword(sa,f.get("email"),f.get("password"));await saveUserProfile({uid:cred.user.uid,email:f.get("email"),name:f.get("name"),nip:"",jabatan:"ZMart Deliver",role:"zmart",area:f.get("area"),status:"AKTIF"});await secondarySignOut(sa);$("#modal").close();await loadAll();renderUsers();toast("Akun ZMart dibuat dan disimpan di Google Sheet.")}catch(err){toast(err.message,"error");btn.disabled=false;btn.textContent="Buat akun"}finally{setLoading(false)}};
+ $("#userForm").onsubmit=async e=>{e.preventDefault();const btn=$("#saveUserBtn");btn.disabled=true;btn.textContent="Membuat akun...";setLoading(true,"Membuat akun ZMart...");const f=new FormData(e.target);let secondary;try{secondary=initializeApp(firebaseConfig,"Secondary-"+Date.now());const sa=getSecondaryAuth(secondary);const cred=await createUserWithEmailAndPassword(sa,f.get("email"),f.get("password"));await saveUserProfile({uid:cred.user.uid,email:f.get("email"),name:f.get("name"),nip:"",jabatan:"ZMart Deliver",role:"zmart",area:f.get("area"),mapsUrl:f.get("mapsUrl"),status:"AKTIF"});await secondarySignOut(sa);$("#modal").close();await loadAll();renderUsers();toast("Akun ZMart dibuat dan disimpan di Google Sheet.")}catch(err){toast(err.message,"error");btn.disabled=false;btn.textContent="Buat akun"}finally{setLoading(false)}};
 }
