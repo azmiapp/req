@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;background:var(--green);border-radius:13px;color:white;display:grid;place-items:center;font-size:22px}.brand b{font:800 17px Manrope}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.userbar{font-size:13px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.hero{background:linear-gradient(120deg,#155c41,#25835c);color:white;border:0;padding:25px}.hero p{color:#d9eee3;margin:7px 0 0;font-size:14px}.hero h1{font:800 25px Manrope;margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:13px}.tab{background:#e9efeb;color:#526159}.tab.active,.btn.primary{background:var(--green);color:white}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#35463c}.hint{font-size:11px;color:var(--muted);font-weight:400}input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#398a65;box-shadow:0 0 0 3px #398a6518}textarea{min-height:82px;resize:vertical}.section-title{font:700 16px Manrope;margin:0 0 15px}.section-kicker{font-size:10px;letter-spacing:1.4px;color:var(--green);font-weight:800;margin-bottom:6px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:10px;background:#edf6f0;color:#286346;font-size:13px;margin:12px 0}.error{background:#fff0f0;color:#a33}.score{display:flex;align-items:center;gap:15px}.score-num{font:800 34px Manrope;color:var(--green)}.meter{height:9px;background:#e8eee9;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;background:#2e9364;width:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#65746b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}.login{max-width:420px;margin:8vh auto}.login .panel{padding:28px}.login h1{font:800 24px Manrope;margin:0 0 6px}.login p{color:var(--muted);font-size:13px;margin:0 0 20px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf4ed;color:#216747;font-size:11px;font-weight:700}.small{font-size:11px;color:var(--muted)}.question{padding:13px;background:#f8faf8;border:1px solid var(--line);border-radius:12px}.question label{display:block;margin-bottom:8px}.question .hint{display:block;margin-top:7px}.progress-wrap{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb}.progress-track{height:10px;background:#e8eee9;border-radius:10px;overflow:hidden;margin-top:8px}.progress-track span{display:block;height:100%;width:0;background:#25835c;transition:width .2s}.footer{color:#87938c;text-align:center;font-size:11px;padding:18px}
 @media(max-width:650px){.shell{padding:13px}.panel{padding:16px;border-radius:15px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:21px}.top{align-items:flex-start}.userbar{text-align:right}.actions .btn{flex:1}.tablewrap{margin:0 -8px}}
 </style></head><body>
-<div id="loginView" class="shell login"><div class="panel"><div class="brand" style="margin-bottom:24px"><div class="logo">🍄</div><div><b>Survey Budidaya Jamur</b><small>Seleksi calon penerima manfaat</small></div></div><h1>Masuk aplikasi</h1><p>Gunakan akun yang diberikan oleh administrator.</p><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div><div class="field" style="margin-top:13px"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password"></div><div id="loginMsg" class="notice error hidden"></div><div class="progress-wrap hidden" id="loginProgress" aria-live="polite"><b id="loginProgressLabel">Memproses login…</b><div class="progress-track"><span id="loginProgressBar"></span></div><div class="small" id="loginProgressDetail"></div></div><button class="btn primary" id="loginBtn" style="width:100%;margin-top:18px" onclick="login()">Masuk</button><div class="small" style="margin-top:16px">Pastikan alamat Web App Google Apps Script sudah diatur pada konfigurasi aplikasi.</div></div></div>
+<div id="loginView" class="shell login"><div class="panel"><div class="brand" style="margin-bottom:24px"><div class="logo">🍄</div><div><b>Survey Budidaya Jamur</b><small>Seleksi calon penerima manfaat</small></div></div><h1>Masuk aplikasi</h1><p>Gunakan username dan password yang diberikan administrator.</p><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username"></div><div class="field" style="margin-top:13px"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password"></div><div id="loginMsg" class="notice error hidden"></div><div class="progress-wrap hidden" id="loginProgress" aria-live="polite"><b id="loginProgressLabel">Memproses login…</b><div class="progress-track"><span id="loginProgressBar"></span></div><div class="small" id="loginProgressDetail"></div></div><div class="small" style="margin-top:12px;text-align:center">Server terhubung otomatis melalui konfigurasi aplikasi.</div><button class="btn primary" id="loginBtn" style="width:100%;margin-top:18px" onclick="login()">Masuk</button></div></div>
 <div id="appView" class="shell hidden"><header class="top"><div class="brand"><div class="logo">🍄</div><div><b>Survey Budidaya Jamur</b><small>Instrumen calon penerima manfaat</small></div></div><div class="userbar"><span id="who"></span><br><button class="btn secondary" style="padding:6px 10px;margin-top:5px" onclick="logout()">Keluar</button></div></header>
 <div class="panel hero"><h1>Data yang tepat, bantuan yang berdampak.</h1><p>Formulir pendataan dan penilaian calon penerima manfaat program budidaya jamur.</p></div>
 <div class="tabs"><button class="tab active" id="tabSurvey" onclick="showTab('survey')">Formulir survei</button><button class="tab" id="tabResults" onclick="showTab('results')">Data survei</button><button class="tab hidden" id="tabAdmin" onclick="showTab('admin')">Kelola pengguna</button></div>
@@ -56,22 +56,134 @@
 <div class="field"><label>6. Foto Pendukung 2</label><input type="file" accept="image/*" data-photo="pendukung2"><span class="hint" id="status-pendukung2">Belum dipilih</span><img id="preview-pendukung2" class="hidden" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#f1f4f1"></div>
 </div><div class="progress-wrap hidden" id="uploadProgress"><b id="uploadProgressLabel">Menunggu upload foto…</b><div class="progress-track"><span id="uploadProgressBar"></span></div><div class="small" id="uploadProgressDetail"></div></div><div class="notice">Empat foto pertama wajib diunggah. Foto pendukung bersifat opsional. Format: JPG, PNG, atau WebP.</div></div>
 <div class="panel"><div class="section-kicker">07 / PENILAIAN</div><h2 class="section-title">Indikator penilaian awal</h2><p class="hint">Skor dihitung otomatis berdasarkan jawaban. Skema ini usulan awal dan perlu disahkan pengelola program sebelum dipakai untuk seleksi resmi.</p><div id="scorePreview" class="score"><div class="score-num">—</div><div style="flex:1"><b>Skor akan muncul setelah jawaban diisi</b><div class="meter" style="margin-top:8px"><span></span></div><div class="small" id="scoreDetail"></div></div></div><div class="small" style="margin-top:13px">Bobot: ekonomi & tanggungan 25 · aset & lahan 25 · komitmen 25 · kebutuhan/usaha 15 · kesiapan 10.</div></div>
-<div class="actions"><button type="button" class="btn secondary" onclick="previewScore()">Hitung skor</button><button class="btn primary" type="submit" id="submitBtn">Simpan hasil survei</button><button type="button" class="btn secondary" onclick="exportCurrentPDF()">Ekspor PDF</button></div><div class="progress-wrap hidden" id="saveProgress"><b id="saveProgressLabel">Menyimpan hasil survei…</b><div class="progress-track"><span id="saveProgressBar"></span></div><div class="small" id="saveProgressDetail"></div></div><div id="formMsg"></div>
+<div class="actions"><button type="button" class="btn secondary" onclick="previewScore()">Hitung skor</button><button class="btn primary" type="submit" id="submitBtn">Simpan hasil survei</button><button type="button" class="btn secondary" onclick="exportCurrentPDF()">Ekspor PDF</button></div>
+<div class="actions" style="margin-top:8px">
+<button type="button" class="btn secondary" onclick="saveDraft(false)">Simpan draft</button>
+<button type="button" class="btn secondary" onclick="restoreDraft(true)">Pulihkan draft</button>
+<button type="button" class="btn secondary" onclick="deleteDraft()">Hapus draft</button>
+</div>
+<div class="small" id="draftStatus" role="status">Draft otomatis disimpan di perangkat ini saat Anda mengisi formulir.</div><div class="progress-wrap hidden" id="saveProgress"><b id="saveProgressLabel">Menyimpan hasil survei…</b><div class="progress-track"><span id="saveProgressBar"></span></div><div class="small" id="saveProgressDetail"></div></div><div id="formMsg"></div>
 </form></section>
 <section id="resultsPane" class="hidden"><div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><div class="section-kicker">ARSIP PROGRAM</div><h2 class="section-title" style="margin:0">Hasil survei</h2></div><button class="btn secondary" onclick="loadResults()">↻ Muat ulang</button></div><div id="resultMsg" class="notice hidden"></div><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Surveyor</th><th>Skor</th><th>Rekomendasi</th><th>Aksi</th></tr></thead><tbody id="resultRows"><tr><td colspan="6">Belum dimuat</td></tr></tbody></table></div></div></section>
 <section id="adminPane" class="hidden"><div class="panel"><div class="section-kicker">PENGATURAN DRIVE</div><h2 class="section-title">Folder induk Google Drive</h2><p class="hint">Masukkan ID folder Google Drive tujuan. Folder per penerima akan dibuat di dalam folder ini. Kosongkan untuk menggunakan folder otomatis.</p><div class="field"><label>Google Drive Folder ID</label><input id="driveFolderId" placeholder="Contoh: 1AbC...xyz"></div><div class="actions"><button class="btn primary" onclick="saveDriveFolder()">Simpan Folder ID</button></div><div id="driveMsg"></div></div><div class="panel"><div class="section-kicker">ADMINISTRATOR</div><h2 class="section-title">Buat akun surveyor</h2><div class="grid"><div class="field"><label>Nama lengkap</label><input id="newName"></div><div class="field"><label>Username</label><input id="newUser"></div><div class="field"><label>Password sementara</label><input id="newPass" type="password"></div></div><div class="actions"><button class="btn primary" onclick="createSurveyor()">Buat akun</button></div><div id="adminMsg"></div></div><div class="panel"><h2 class="section-title">Daftar pengguna</h2><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Status</th></tr></thead><tbody id="userRows"></tbody></table></div><button class="btn secondary" style="margin-top:12px" onclick="loadUsers()">Muat pengguna</button></div></section>
 <div class="footer">Sistem pendataan calon penerima manfaat · Budidaya Jamur</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbyQyyYr_qKBHkEhPTzXE7KY6MgK9Oey7k4MDBPqgT6M-qp_1GPDEgYdfeMZsSMeeAL0Ig/exec";
+/* KONFIGURASI SATU KALI: isi URL deployment Web App Apps Script (/exec) di bawah ini.
+   Setelah disimpan pada file, pengguna tidak perlu memasukkan URL saat login. */
+const API_URL='https://script.google.com/macros/s/AKfycbycDur4BZP9P4OHXlPOyf2RUn8P-iwpACCB8UCZZ54e-7oNyv4h9Jh1Gh8NWCNLC6U6/exec';
+/* Fungsi konfigurasi lama sengaja dinonaktifkan agar URL tidak diminta di halaman login. */
 let session=JSON.parse(localStorage.getItem('jamur_session')||'null'), latestPayload=null, records=[];
 const photoFiles={}; const PHOTO_META=[['ktp','Foto KTP'],['rumahFoto','Foto Rumah'],['kk','Foto KK'],['lahanFoto','Foto Lahan'],['pendukung1','Foto Pendukung 1'],['pendukung2','Foto Pendukung 2']];
-function api(action,data={}){return new Promise((resolve,reject)=>{if(!API_URL.startsWith('https://script.google.com/'))return reject(Error('URL Apps Script belum diatur di index.html'));const cb='cb_'+Math.random().toString(36).slice(2);const s=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(Error('Server tidak merespons. Periksa koneksi dan URL Web App.'))},20000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=(r)=>{cleanup();r&&r.ok?resolve(r):reject(Error(r&&r.message||'Permintaan gagal'))};const params=new URLSearchParams({action,callback:cb,token:session?.token||'',payload:btoa(unescape(encodeURIComponent(JSON.stringify(data))))});s.src=API_URL+'?'+params.toString();s.onerror=()=>{cleanup();reject(Error('Tidak dapat menghubungi Google Apps Script'))};document.body.appendChild(s)})}
+
+// Draft lokal disimpan di IndexedDB agar data dan foto tetap ada saat jaringan/server gagal.
+const DRAFT_DB='jamur_survey_local_v1',DRAFT_STORE='drafts',DRAFT_KEY='current';
+let draftSaveTimer=null,draftDbPromise=null;
+function openDraftDb(){
+ if(!('indexedDB' in window))return Promise.reject(Error('Browser tidak mendukung penyimpanan draft lokal (IndexedDB).'));
+ if(draftDbPromise)return draftDbPromise;
+ draftDbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DRAFT_DB,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DRAFT_STORE))db.createObjectStore(DRAFT_STORE)};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||Error('Gagal membuka penyimpanan draft.'));
+ });
+ return draftDbPromise;
+}
+async function draftPut(value){
+ const db=await openDraftDb();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(DRAFT_STORE,'readwrite');
+  tx.objectStore(DRAFT_STORE).put(value,DRAFT_KEY);
+  tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||Error('Gagal menyimpan draft.'));
+  tx.onabort=()=>reject(tx.error||Error('Penyimpanan draft dibatalkan.'));
+ });
+}
+async function draftGet(){
+ const db=await openDraftDb();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(DRAFT_STORE,'readonly'),req=tx.objectStore(DRAFT_STORE).get(DRAFT_KEY);
+  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||Error('Gagal membaca draft.'));
+ });
+}
+async function draftDelete(){
+ const db=await openDraftDb();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(DRAFT_STORE,'readwrite');tx.objectStore(DRAFT_STORE).delete(DRAFT_KEY);
+  tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||Error('Gagal menghapus draft.'));
+ });
+}
+function draftSnapshot(){
+ return {version:1,updatedAt:new Date().toISOString(),form:formData(),photos:Object.fromEntries(Object.entries(photoFiles).map(([k,v])=>[k,{dataUrl:v.dataUrl,base64:v.base64,size:v.size,mime:v.mime,name:v.name}]))};
+}
+async function saveDraft(silent=false){
+ try{
+  const snap=draftSnapshot();
+  await draftPut(snap);
+  const el=document.getElementById('draftStatus');
+  if(el)el.textContent='Draft tersimpan di perangkat ini · '+new Date(snap.updatedAt).toLocaleString('id-ID')+' (termasuk foto yang sudah dipilih).';
+  if(!silent){const msg=document.getElementById('formMsg');if(msg)msg.innerHTML='<div class="notice">Draft berhasil disimpan di perangkat ini. Draft tidak dikirim ke server.</div>';}
+  return true;
+ }catch(err){
+  const el=document.getElementById('draftStatus');if(el)el.textContent='Draft belum dapat disimpan: '+err.message;
+  if(!silent)alert('Gagal menyimpan draft: '+err.message);
+  return false;
+ }
+}
+function scheduleDraftSave(){
+ clearTimeout(draftSaveTimer);
+ draftSaveTimer=setTimeout(()=>saveDraft(true),650);
+}
+async function restoreDraft(showMessage=false){
+ try{
+  const snap=await draftGet();
+  if(!snap){if(showMessage)alert('Belum ada draft tersimpan di perangkat ini.');return false;}
+  const form=document.getElementById('surveyForm');
+  Object.entries(snap.form||{}).forEach(([name,value])=>{
+   const field=form.elements.namedItem(name);if(field&&'value' in field)field.value=value;
+  });
+  Object.keys(photoFiles).forEach(k=>delete photoFiles[k]);
+  Object.entries(snap.photos||{}).forEach(([key,v])=>{
+   photoFiles[key]=v;
+   const img=document.getElementById('preview-'+key),status=document.getElementById('status-'+key);
+   if(img&&v.dataUrl){img.src=v.dataUrl;img.classList.remove('hidden');}
+   if(status)status.textContent='Dipulihkan dari draft · '+Math.round((v.size||0)/1024)+' KB';
+  });
+  if(typeof previewScore==='function')previewScore();
+  const el=document.getElementById('draftStatus');
+  if(el)el.textContent='Draft dipulihkan · terakhir disimpan '+new Date(snap.updatedAt).toLocaleString('id-ID')+'.';
+  if(showMessage)document.getElementById('formMsg').innerHTML='<div class="notice">Draft dan foto berhasil dipulihkan. Anda dapat melanjutkan atau mencoba mengirim kembali.</div>';
+  return true;
+ }catch(err){
+  if(showMessage)alert('Gagal memulihkan draft: '+err.message);
+  return false;
+ }
+}
+async function deleteDraft(){
+ if(!confirm('Hapus draft lokal beserta foto yang tersimpan di perangkat ini?'))return;
+ try{await draftDelete();document.getElementById('draftStatus').textContent='Draft lokal telah dihapus.';document.getElementById('formMsg').innerHTML='<div class="notice">Draft berhasil dihapus dari perangkat ini.</div>';}
+ catch(err){alert('Gagal menghapus draft: '+err.message);}
+}
+
+function api(action,data={}){
+ return new Promise((resolve,reject)=>{
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(API_URL))return reject(Error('URL Web App belum dikonfigurasi. Pengelola perlu mengisi konstanta API_URL pada bagian awal kode dengan URL deployment Apps Script yang berakhiran /exec.'));
+  const cb='cb_'+Math.random().toString(36).slice(2),s=document.createElement('script');
+  let settled=false;
+  const timer=setTimeout(()=>{if(settled)return;settled=true;cleanup();reject(Error('Apps Script tidak memberi respons untuk aksi "'+action+'" dalam 25 detik. Periksa API_URL (harus URL Web App /exec), deployment versi terbaru, akses aplikasi untuk Siapa saja, serta eksekusi Apps Script. Draft tetap tersimpan di perangkat.'))},25000);
+  function cleanup(){clearTimeout(timer);try{delete window[cb]}catch(e){window[cb]=undefined}if(s.parentNode)s.parentNode.removeChild(s)}
+  window[cb]=(r)=>{if(settled)return;settled=true;cleanup();if(r&&r.ok===true)resolve(r);else reject(Error(r&&r.message||('Aksi '+action+' gagal tanpa pesan dari server.')))};
+  const params=new URLSearchParams({action,callback:cb,token:session?.token||'',payload:btoa(unescape(encodeURIComponent(JSON.stringify(data))))});
+  s.src=API_URL+'?'+params.toString();
+  s.onerror=()=>{if(settled)return;settled=true;cleanup();reject(Error('Tidak dapat memuat respons Apps Script. Pastikan URL /exec benar dan deployment dapat diakses.'))};
+  document.body.appendChild(s);
+ });
+}
 
 document.querySelectorAll('[data-photo]').forEach(el=>el.addEventListener('change',async e=>{
  const key=e.target.dataset.photo,file=e.target.files[0];if(!file)return;
  const status=document.getElementById('status-'+key),img=document.getElementById('preview-'+key);
- try{status.textContent='Mengompres foto…';const packed=await compressImage(file,800*1024);photoFiles[key]=packed;img.src=packed.dataUrl;img.classList.remove('hidden');status.textContent=`Siap · ${(packed.size/1024).toFixed(0)} KB`; }
+ try{status.textContent='Mengompres foto…';const packed=await compressImage(file,800*1024);photoFiles[key]=packed;img.src=packed.dataUrl;img.classList.remove('hidden');status.textContent=`Siap · ${(packed.size/1024).toFixed(0)} KB`;scheduleDraftSave(); }
  catch(err){delete photoFiles[key];status.textContent=err.message;e.target.value='';}
 }));
 function compressImage(file,maxBytes){return new Promise((resolve,reject)=>{
@@ -90,16 +202,48 @@ function base64ToBlob(data){const a=data.split(','),mime=a[0].match(/:(.*?);/)[1
 function keySafe(s){return String(s||'foto').replace(/[^a-z0-9._-]/gi,'_').slice(0,80)}
 async function uploadPhotos(recipientName,onOverallProgress){
  const required=['ktp','rumahFoto','kk','lahanFoto'];for(const k of required)if(!photoFiles[k])throw Error('Foto wajib belum lengkap: '+PHOTO_META.find(x=>x[0]===k)[1]);
- const uploaded={},todo=PHOTO_META.filter(([k])=>photoFiles[k]);let completed=0;progress('uploadProgress',0,'Menyiapkan upload foto…','0 dari '+todo.length+' foto');if(onOverallProgress)onOverallProgress(0,'Menyiapkan upload foto…');for(const [key,label] of PHOTO_META){if(!photoFiles[key])continue;
+ const uploaded={},errors={},todo=PHOTO_META.filter(([k])=>photoFiles[k]);let completed=0;progress('uploadProgress',0,'Menyiapkan upload foto…','0 dari '+todo.length+' foto');if(onOverallProgress)onOverallProgress(0,'Menyiapkan upload foto…');for(const [key,label] of PHOTO_META){if(!photoFiles[key])continue;
   const f=photoFiles[key];setPhotoStatus(key,'Mengunggah ke Google Drive…');
+  try {
   const uploadId=(await api('startUpload',{recipientName,photoKey:key,photoLabel:label,fileName:key+'-'+Date.now()+'.jpg',mime:f.mime})).uploadId;
   const body={uploadId,base64:f.base64,mime:f.mime,fileName:key+'.jpg'};
-  // no-cors text/plain POST avoids a preflight; completion is confirmed by a JSONP status check.
-  await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'uploadPhoto',payload:body})});
-  let done=null;for(let n=0;n<40;n++){await new Promise(r=>setTimeout(r,700));try{const st=await api('uploadStatus',{uploadId});if(st.status==='done'){done=st;break}if(st.status==='error')throw Error(st.message||'Upload foto gagal');const partial=Math.min(95,Math.round(((completed+(n+1)/40)/todo.length)*100));progress('uploadProgress',partial,'Menunggu upload '+label+'…', 'Foto '+(completed+1)+' dari '+todo.length+' sedang diproses di Google Drive');if(onOverallProgress)onOverallProgress(partial,'Mengunggah '+label+'…');}catch(err){if(n===39)throw err}}
-  if(!done)throw Error('Upload foto belum selesai. Coba ulangi untuk foto '+label);
-  uploaded[key]={fileId:done.fileId,url:done.url,name:label};completed++;const pct=Math.round(completed/todo.length*100);progress('uploadProgress',pct,'Upload foto '+completed+' dari '+todo.length,label+' berhasil diunggah');if(onOverallProgress)onOverallProgress(pct,'Foto '+completed+' dari '+todo.length+' berhasil diunggah');setPhotoStatus(key,'Tersimpan di Drive · '+(f.size/1024).toFixed(0)+' KB');
- }return uploaded;
+  // Kirim sebagai text/plain agar tidak memicu CORS preflight. Status akhir dibaca
+  // melalui JSONP karena respons POST Apps Script bersifat opaque lintas-origin.
+  let postError=null;
+  try {
+   await fetch(API_URL,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'uploadPhoto',payload:body})});
+  } catch(fetchErr) {
+   // Request mungkin sudah diterima server sebelum browser melaporkan kegagalan jaringan.
+   postError=fetchErr;
+  }
+  let done=null,lastStatusError=null;
+  for(let n=0;n<45;n++){
+   await new Promise(r=>setTimeout(r,800));
+   let st;
+   try {
+    st=await api('uploadStatus',{uploadId});
+   } catch(err) {
+    lastStatusError=err;
+    continue; // Gangguan jaringan sementara: coba periksa status lagi.
+   }
+   if(st.status==='error')throw Error(st.message||'Google Apps Script gagal menyimpan foto.');
+   if(st.status==='done' && st.fileId){done=st;break;}
+   lastStatusError=null;
+   const partial=Math.min(94,Math.round(((completed+(n+1)/45)/todo.length)*100));
+   progress('uploadProgress',partial,'Menunggu upload '+label+'…','Foto '+(completed+1)+' dari '+todo.length+' sedang diproses di Google Drive');
+   if(onOverallProgress)onOverallProgress(partial,'Mengunggah '+label+'…');
+  }
+  if(!done) {
+   const detail=lastStatusError?(' Pemeriksaan status: '+lastStatusError.message):'';
+   const network=postError?(' Pengiriman: '+postError.message):'';
+   throw Error('Tidak mendapat konfirmasi setelah 36 detik.'+detail+network);
+  }
+  uploaded[key]={fileId:done.fileId,url:done.url,name:label};completed++;setPhotoStatus(key,'Tersimpan di Drive · '+(f.size/1024).toFixed(0)+' KB');
+  } catch(err) { errors[key]=err.message||String(err); setPhotoStatus(key,'Gagal: '+errors[key]); }
+  const pct=Math.round((completed+Object.keys(errors).length)/todo.length*100);
+  progress('uploadProgress',pct,'Memproses foto '+(completed+Object.keys(errors).length)+' dari '+todo.length,(completed)+' berhasil · '+Object.keys(errors).length+' gagal');
+  if(onOverallProgress)onOverallProgress(pct,'Foto '+(completed+Object.keys(errors).length)+' dari '+todo.length+' diproses');
+ }return {uploaded,errors};
 }
 function setPhotoStatus(key,msg){const el=document.getElementById('status-'+key);if(el)el.textContent=msg}
 async function login(){
@@ -146,17 +290,32 @@ async function submitSurvey(e){
  progress('saveProgress',3,'Memvalidasi data survei…','Mohon jangan tutup aplikasi');
  try{
   const d=formData(),s=calculate(d);latestPayload={...d,score:s};
-  progress('saveProgress',10,'Menyiapkan dokumentasi…','Foto akan diunggah satu per satu');
-  const photos=await uploadPhotos(d.nama,(pct,label)=>progress('saveProgress',10+Math.round(pct*.72),label,'Proses upload dokumentasi survei'));
-  latestPayload.photos=photos;
-  progress('saveProgress',85,'Menyimpan hasil survei…','Mengirim data ke Google Sheets');
-  await api('submit',latestPayload);
-  progress('saveProgress',100,'Selesai','Hasil survei berhasil disimpan');
-  msg.innerHTML='<div class="notice">Data survei dan dokumentasi berhasil disimpan ke Google Sheets dan Google Drive.</div>';
-  document.getElementById('surveyForm').reset();Object.keys(photoFiles).forEach(k=>delete photoFiles[k]);
-  document.querySelectorAll('[data-photo]').forEach(el=>{el.value='';const k=el.dataset.photo;document.getElementById('preview-'+k).classList.add('hidden');setPhotoStatus(k,'Belum dipilih')});
-  document.querySelector('[name=tanggalSurvey]').value=new Date().toISOString().slice(0,10);document.querySelector('.score-num').textContent='—';
- }catch(err){progress('saveProgress',0,'Penyimpanan gagal',err.message);msg.innerHTML='<div class="notice error">'+escapeHtml(err.message)+'</div>'}
+  // Checkpoint offline first, then persist the survey row before any Drive upload.
+  const draftSaved=await saveDraft(true);
+  if(!draftSaved)document.getElementById('draftStatus').textContent='Peringatan: draft lokal tidak tersimpan; proses tetap dilanjutkan ke Google Sheets.';
+  progress('saveProgress',15,'Menyimpan data survei…','Membuat nomor baris di Google Sheets');
+  const saved=await api('submit',latestPayload);
+  const surveyRow=saved.row;
+  progress('saveProgress',20,'Data survei tersimpan','Baris Google Sheets: '+surveyRow+' · Status: Menunggu upload foto');
+  const result=await uploadPhotos(d.nama,(pct,label)=>progress('saveProgress',20+Math.round(pct*.65),label,'Baris survei '+surveyRow+' sudah aman di Google Sheets'));
+  const photos=result.uploaded||{};
+  progress('saveProgress',88,'Memperbarui data dokumentasi…','Menyimpan File ID dan URL foto ke baris '+surveyRow);
+  const updated=await api('updatePhotos',{row:surveyRow,photos});
+  const failed=Object.keys(result.errors||{});
+  if(failed.length){
+    progress('saveProgress',100,'Upload sebagian',failed.length+' foto gagal; data survei tetap tersimpan');
+    msg.innerHTML='<div class="notice error">Data survei tersimpan pada baris '+surveyRow+'. Status: <b>Upload sebagian</b>. Foto gagal: '+escapeHtml(failed.join(', '))+'. Draft lokal dipertahankan agar upload dapat dicoba kembali.</div>';
+    document.getElementById('draftStatus').textContent='Data server tersimpan pada baris '+surveyRow+'; draft lokal dipertahankan karena ada foto gagal.';
+  } else {
+    progress('saveProgress',100,'Selesai','Semua foto berhasil diunggah dan status diperbarui');
+    msg.innerHTML='<div class="notice">Data survei tersimpan pada baris '+surveyRow+' dan seluruh foto berhasil diunggah. Status: <b>'+escapeHtml(updated.status)+'</b>.</div>';
+    await draftDelete();
+    document.getElementById('draftStatus').textContent='Draft dihapus karena survei dan dokumentasi berhasil dikonfirmasi server.';
+    document.getElementById('surveyForm').reset();Object.keys(photoFiles).forEach(k=>delete photoFiles[k]);
+    document.querySelectorAll('[data-photo]').forEach(el=>{el.value='';const k=el.dataset.photo;document.getElementById('preview-'+k).classList.add('hidden');setPhotoStatus(k,'Belum dipilih')});
+    document.querySelector('[name=tanggalSurvey]').value=new Date().toISOString().slice(0,10);document.querySelector('.score-num').textContent='—';
+  }
+ }catch(err){progress('saveProgress',0,'Proses belum tuntas',err.message);msg.innerHTML='<div class="notice error">'+escapeHtml(err.message)+' Data yang sudah tersimpan di Google Sheets tidak dihapus. Periksa status survei sebelum mengirim ulang agar tidak membuat baris duplikat.</div>'}
  finally{btn.disabled=false;}
 }
 async function loadResults(){const body=document.getElementById('resultRows');body.innerHTML='<tr><td colspan="6">Memuat data…</td></tr>';try{const r=await api('list');records=r.records||[];body.innerHTML=records.length?records.map((x,i)=>`<tr><td>${escapeHtml(x.tanggalSurvey||'')}</td><td>${escapeHtml(x.nama||'')}</td><td>${escapeHtml(x.surveyor||'')}</td><td><b>${x.scoreTotal||0}</b></td><td>${escapeHtml(x.category||'')}</td><td><button class="btn secondary" onclick="pdfRecord(${i})">PDF</button></td></tr>`).join(''):'<tr><td colspan="6">Belum ada data survei.</td></tr>'}catch(e){body.innerHTML='<tr><td colspan="6">'+escapeHtml(e.message)+'</td></tr>'}}
@@ -166,7 +325,22 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 
 async function makePDF(d){try{const r=await api('createPdf',{record:d});if(!r.pdfBase64)throw Error('File PDF tidak diterima dari server.');const raw=atob(r.pdfBase64),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);const blob=new Blob([arr],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Survei-'+String(d.nama||'calon-penerima').replace(/[^a-z0-9]/gi,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}catch(e){alert('Gagal membuat PDF: '+e.message)}}
 function rupiah(v){return v?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v)):'-'}
-async function exportCurrentPDF(){try{const d=formData();d.score=calculate(d);d.surveyor=session?.name;d.photos=await uploadPhotos(d.nama);await makePDF(d)}catch(e){alert(e.message)}}
+async function exportCurrentPDF(){
+ try{
+  const d=formData();
+  if(!String(d.nama||'').trim())throw Error('Isi nama calon peserta terlebih dahulu.');
+  d.score=calculate(d);d.surveyor=session?.name||'';
+  const result=await uploadPhotos(d.nama);
+  const failed=Object.entries(result.errors||{});
+  if(failed.length)throw Error('Sebagian foto gagal diunggah: '+failed.map(([k,v])=>k+' ('+v+')').join('; '));
+  d.photos=result.uploaded||{};
+  await makePDF(d);
+ }catch(e){alert('Gagal mengekspor PDF: '+e.message)}
+}
 function pdfRecord(i){const x=records[i];x.score={total:x.scoreTotal,econ:x.econ,assets:x.assets,commit:x.commit,need:x.need,readiness:x.readiness,category:x.category};makePDF(x)}
+// Simpan otomatis setiap perubahan teks/pilihan. Foto disimpan setelah kompresi selesai.
+document.getElementById('surveyForm').addEventListener('input',scheduleDraftSave);
+document.getElementById('surveyForm').addEventListener('change',scheduleDraftSave);
+restoreDraft(false);
 restoreSession();
 </script></body></html>
